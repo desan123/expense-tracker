@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4f46e5">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Login / register -->
+  <main id="auth-view" class="auth hidden">
+    <div class="auth-card">
+      <div class="logo">💰</div>
+      <h1>Expense Tracker</h1>
+      <p class="muted" id="auth-subtitle">Sign in to see your expenses</p>
+      <form id="auth-form">
+        <label>Email
+          <input type="email" id="auth-email" autocomplete="email" required>
+        </label>
+        <label>Password
+          <input type="password" id="auth-password" autocomplete="current-password" minlength="8" required>
+        </label>
+        <p class="error" id="auth-error"></p>
+        <button class="btn primary" type="submit" id="auth-submit">Sign in</button>
+      </form>
+      <p class="muted center">
+        <span id="auth-switch-text">New here?</span>
+        <a href="#" id="auth-switch">Create an account</a>
+      </p>
+    </div>
+  </main>
+
+  <!-- Main app -->
+  <div id="app-view" class="hidden">
+    <header class="topbar">
+      <h1>💰 Expenses</h1>
+      <div class="topbar-actions">
+        <select id="currency" aria-label="Currency">
+          <option value="₹">₹ INR</option>
+          <option value="$">$ USD</option>
+          <option value="€">€ EUR</option>
+          <option value="£">£ GBP</option>
+        </select>
+        <button class="btn link" id="logout">Log out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="month-nav">
+        <button class="icon-btn" id="prev-month" aria-label="Previous month">‹</button>
+        <div class="month-label" id="month-label"></div>
+        <button class="icon-btn" id="next-month" aria-label="Next month">›</button>
+      </div>
+
+      <section class="card total-card">
+        <div class="muted">Spent this month</div>
+        <div class="big" id="total"></div>
+        <div class="muted" id="count"></div>
+        <div id="budget-box">
+          <div class="progress"><div id="progress-bar"></div></div>
+          <div class="budget-row">
+            <span id="budget-text"></span>
+            <button class="btn link" id="edit-budget">Set budget</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="categories-card">
+        <h2>By category</h2>
+        <div id="categories"></div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Expenses</h2>
+        <div id="expenses"></div>
+      </section>
+    </main>
+
+    <button class="fab" id="add-btn" aria-label="Add expense">+</button>
+  </div>
+
+  <!-- Add / edit expense -->
+  <dialog id="expense-dialog">
+    <form id="expense-form" method="dialog">
+      <h2 id="expense-title">Add expense</h2>
+      <label>Amount
+        <input type="number" id="f-amount" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required>
+      </label>
+      <label>Date
+        <input type="date" id="f-date" required>
+      </label>
+      <label>Category
+        <select id="f-category"></select>
+      </label>
+      <label>Or create a new category
+        <input type="text" id="f-new-category" maxlength="50" placeholder="e.g. Groceries">
+      </label>
+      <label>Note (optional)
+        <input type="text" id="f-description" maxlength="255" placeholder="e.g. Lunch with team">
+      </label>
+      <p class="error" id="expense-error"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn danger hidden" id="f-delete">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="f-cancel">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Budget -->
+  <dialog id="budget-dialog">
+    <form id="budget-form" method="dialog">
+      <h2>Monthly budget</h2>
+      <p class="muted" id="budget-month"></p>
+      <label>Budget amount
+        <input type="number" id="b-amount" inputmode="decimal" step="0.01" min="0.01" required>
+      </label>
+      <p class="error" id="budget-error"></p>
+      <div class="dialog-actions">
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="b-cancel">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
